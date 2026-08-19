@@ -1,0 +1,221 @@
+@import "tailwindcss";
+
+/**
+ * DESIGN TOKENS — direction "Green Field" (docs/design.md).
+ *
+ * Transcribed from the reference the owner chose: a photographic, editorial trade site.
+ * White paper ground, one deep green signal, a pale blue-grey band that separates the
+ * page into acts, a committed near-black for the header bar and every photographic scrim.
+ * Corners are square everywhere — the only radius in the system is the pill on status dots.
+ *
+ * Naming is by ROLE, not by hue, so components never hard-code a colour. Mirror every
+ * text/background pair into src/styles/tokens.ts, where the contrast test asserts WCAG AA.
+ */
+@theme {
+  /* paper — the page ground and its raised levels */
+  --color-bg: #ffffff;
+  --color-surface: #ffffff;
+  --color-surface-2: #e8eef2;   /* the pale blue-grey band */
+  --color-surface-3: #f4f7f9;   /* card wash, table stripe, hover */
+
+  /* ink */
+  --color-ink: #0a0a0a;      /* 19.80:1 on bg */
+  --color-ink-2: #3b4952;    /*  9.29:1 on bg */
+  --color-ink-3: #5c6870;    /*  5.72:1 on bg */
+
+  --color-line: #dfe6ea;         /* decorative hairline — never bounds a control */
+  --color-line-strong: #767e87;  /* 4.11:1 on bg — input borders (WCAG 1.4.11) */
+
+  /* green — the one signal: eyebrows, buttons, the contact field, icon strokes */
+  --color-accent: #0f7a45;
+  --color-accent-hover: #0b5e35;
+  --color-accent-ink: #ffffff;   /* 5.40:1 on accent */
+  --color-accent-soft: #e6f2ec;
+
+  /* near-black — header bar, hero scrim, photographic tile overlay */
+  --color-dark: #0a0a0a;
+  --color-dark-2: #16191b;
+  --color-dark-ink: #ffffff;
+  --color-dark-ink-2: #c9d1d6;
+  --color-dark-line: #2a2f33;
+
+  --color-danger: #b3202a;
+  --color-danger-bg: #fbeaea;
+
+  /* Cardo is the voice: a Renaissance serif set large and light for every heading.
+     DM Sans is the machine: uppercase, letterspaced, small, for labels and controls. */
+  --font-display: "Cardo", ui-serif, Georgia, "Times New Roman", serif;
+  --font-body: "DM Sans Variable", ui-sans-serif, system-ui, "Segoe UI", sans-serif;
+  --font-mono: ui-monospace, "Cascadia Mono", monospace;
+
+  /* Square. Everything. */
+  --radius-sm: 0px;
+  --radius-md: 0px;
+  --radius-lg: 0px;
+  --radius-pill: 999px; /* slider dots only */
+
+  --ease-out-soft: cubic-bezier(0.16, 1, 0.3, 1);
+  --ease-in-out-soft: cubic-bezier(0.65, 0, 0.35, 1);
+
+  /* Fluid type. Hero display reaches 88px at 1440 — the reference's exact register. */
+  --text-display: clamp(2.75rem, 1.6rem + 4.4vw, 5.5rem);
+  --text-display--line-height: 1.08;
+  --text-display--letter-spacing: -0.005em;
+  --text-h1: clamp(2.25rem, 1.5rem + 3vw, 4rem);
+  --text-h1--line-height: 1.1;
+  --text-h1--letter-spacing: -0.005em;
+  --text-h2: clamp(1.9rem, 1.3rem + 2.2vw, 3rem);
+  --text-h2--line-height: 1.15;
+  --text-h2--letter-spacing: 0em;
+  --text-h3: clamp(1.35rem, 1.1rem + 0.9vw, 2.125rem);
+  --text-h3--line-height: 1.22;
+  --text-h3--letter-spacing: 0em;
+  --text-lead: clamp(1.0625rem, 1rem + 0.35vw, 1.25rem);
+  --text-lead--line-height: 1.75;
+  --text-eyebrow: 0.875rem;
+  --text-eyebrow--line-height: 1.2;
+  --text-eyebrow--letter-spacing: 0.18em;
+}
+
+@layer base {
+  :root {
+    color-scheme: light;
+    -webkit-text-size-adjust: 100%;
+    font-variant-numeric: lining-nums;
+  }
+
+  html {
+    scroll-behavior: smooth;
+    scroll-padding-top: 6rem;
+  }
+
+  body {
+    @apply bg-bg font-body text-ink antialiased;
+    min-height: 100dvh;
+    line-height: 1.85; /* the reference's airy leading — the single biggest tell */
+    text-rendering: optimizeLegibility;
+    overflow-wrap: break-word;
+  }
+
+  h1, h2, h3, h4 {
+    @apply font-display;
+    font-weight: 400; /* Cardo regular: elegant, never bold */
+    text-wrap: balance;
+  }
+
+  p, li, dd, blockquote {
+    text-wrap: pretty;
+  }
+
+  img, video, svg {
+    max-inline-size: 100%;
+    block-size: auto;
+    display: block;
+  }
+
+  [hidden] {
+    display: none !important;
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--color-accent);
+    outline-offset: 2px;
+    box-shadow: 0 0 0 4px var(--color-surface);
+  }
+
+  /* On the near-black bar and the green field, cobalt-dark rings vanish: switch to white. */
+  .on-dark :focus-visible,
+  .on-dark:focus-visible {
+    outline-color: #ffffff;
+    box-shadow: 0 0 0 4px rgb(0 0 0 / 0.55);
+  }
+
+  .tabular,
+  [data-numeric] {
+    font-variant-numeric: tabular-nums lining-nums;
+  }
+
+  ::selection {
+    background: var(--color-accent-soft);
+    color: var(--color-ink);
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after {
+      animation-duration: 0.001ms !important;
+      animation-iteration-count: 1 !important;
+      transition-duration: 0.001ms !important;
+      scroll-behavior: auto !important;
+    }
+  }
+}
+
+@layer components {
+  /* The section signature: a small green uppercase label, widely letterspaced, above the
+     serif heading. It appears above every band on the page and nowhere else. */
+  .eyebrow {
+    @apply text-eyebrow font-body uppercase text-accent;
+    font-weight: 700;
+  }
+
+  /* Uppercase letterspaced micro-label — nav items, footer column heads, card rails. */
+  .label {
+    @apply font-body uppercase;
+    font-size: 0.8125rem;
+    letter-spacing: 0.14em;
+    font-weight: 500;
+    line-height: 1.2;
+  }
+
+  .prose-measure {
+    max-inline-size: 68ch;
+  }
+
+  /* Body copy inside editorial blocks: the reference's loose, grey, generous setting. */
+  .prose-soft p {
+    @apply text-ink-3;
+    line-height: 1.9;
+  }
+  .prose-soft p + p {
+    margin-block-start: 1.5rem;
+  }
+}
+
+/* ------------------------------------------------------------------------------------
+   The scrim. Every photograph that carries white type gets one — a top-weighted black
+   gradient so the header bar stays legible, plus a flat veil for the type itself.
+   ------------------------------------------------------------------------------------ */
+@utility photo-scrim {
+  position: absolute;
+  inset: 0;
+  background:
+    linear-gradient(to bottom, rgb(0 0 0 / 0.72) 0%, rgb(0 0 0 / 0.30) 24%, rgb(0 0 0 / 0.32) 58%, rgb(0 0 0 / 0.58) 100%);
+}
+
+/* Tile overlay for the case-study mosaic: darker, so the serif caption always clears AA. */
+@utility tile-scrim {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(to bottom, rgb(0 0 0 / 0.25) 0%, rgb(0 0 0 / 0.58) 100%);
+}
+
+/* The hero copy swaps with the frame: one h1, re-keyed, fading up. Collapses to an instant
+   swap under prefers-reduced-motion via the global duration override in @layer base. */
+@keyframes hero-in {
+  from { opacity: 0; transform: translateY(14px); }
+  to   { opacity: 1; transform: none; }
+}
+
+@utility hit-target {
+  position: relative;
+  &::after {
+    content: "";
+    position: absolute;
+    inset: 50% auto auto 50%;
+    translate: -50% -50%;
+    min-width: 44px;
+    min-height: 44px;
+    width: 100%;
+    height: 100%;
+  }
+}
